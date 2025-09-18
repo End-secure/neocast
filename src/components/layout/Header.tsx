@@ -102,27 +102,39 @@ export const Header: React.FC = () => {
             <nav className="hidden lg:flex items-center space-x-2 ml-auto">
               {NAVIGATION.map((item) => (
                 <div key={item.name} className="relative group">
-                  <Link
-                    href={item.href}
-                    className="flex items-center space-x-2 text-secondary-700 hover:text-orange-600 font-medium text-sm transition-all duration-300 py-3 px-4 rounded-lg hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 relative overflow-hidden group"
-                  >
-                    {/* Icon */}
-                    <span className="transition-transform duration-300 group-hover:scale-110">
-                      {getNavIcon(item.name)}
-                    </span>
-                    
-                    {/* Text */}
-                    <span className="relative z-10">{item.name}</span>
-                    
-                    {/* Chevron for dropdown */}
-                    {item.submenu && (
+                  {item.submenu ? (
+                    <button
+                      type="button"
+                      className="flex items-center space-x-2 text-secondary-700 hover:text-orange-600 font-medium text-sm transition-all duration-300 py-3 px-4 rounded-lg hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 relative overflow-hidden group focus:outline-none"
+                      tabIndex={0}
+                      aria-haspopup="true"
+                      aria-expanded="false"
+                      // Prevent navigation for main Products button
+                      onClick={e => e.preventDefault()}
+                    >
+                      {/* Icon */}
+                      <span className="transition-transform duration-300 group-hover:scale-110">
+                        {getNavIcon(item.name)}
+                      </span>
+                      {/* Text */}
+                      <span className="relative z-10">{item.name}</span>
+                      {/* Chevron for dropdown */}
                       <ChevronDown className="w-3 h-3 transition-transform duration-300 group-hover:rotate-180" />
-                    )}
-                    
-                    {/* Animated underline */}
-                    <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-full"></div>
-                  </Link>
-                  
+                      {/* Animated underline */}
+                      <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-full"></div>
+                    </button>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="flex items-center space-x-2 text-secondary-700 hover:text-orange-600 font-medium text-sm transition-all duration-300 py-3 px-4 rounded-lg hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 relative overflow-hidden group"
+                    >
+                      <span className="transition-transform duration-300 group-hover:scale-110">
+                        {getNavIcon(item.name)}
+                      </span>
+                      <span className="relative z-10">{item.name}</span>
+                      <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-full"></div>
+                    </Link>
+                  )}
                   {/* Enhanced Dropdown for Products */}
                   {item.submenu && (
                     <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform translate-y-4 group-hover:translate-y-0">

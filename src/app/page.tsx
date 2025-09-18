@@ -11,10 +11,10 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <StatsSection />
       <ProductsSection />
       <IndustriesSection />
       <OfficesSection />
+       <StatsSection />
       <CertificationsSection />
       
       {/* Contact Form Section */}
